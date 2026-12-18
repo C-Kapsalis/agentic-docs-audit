@@ -1,0 +1,96 @@
+// OpenCode project config for one audit. new-audit.py fills in the {{placeholders}} and
+// writes the result as audits/<name>/opencode.jsonc.
+// Written against the OpenCode V2 config (`permissions`, `providers`, `compaction`). Check
+// the keys against your OpenCode version before a long run: your editor validates this
+// file against the schema below.
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // The supervisor passes --model on every run. This default is only for interactive use.
+  "model": "openrouter/{{PRIMARY_MODEL}}",
+
+  // Context control. The supervisor ends every session after 12 units of work, so a
+  // session rarely gets near a compaction point; compaction is the safety net.
+  "compaction": {
+    "auto": true,
+    "keep": { "tokens": 24000 }
+  },
+
+  "providers": {
+    "openrouter": {
+      "models": {
+        // Capping the window OpenCode assumes makes compaction start early, before
+        // responses slow down. Add an entry for each fallback model you care about.
+        "{{PRIMARY_MODEL}}": {
+          "limit": { "context": 200000 }
+        }
+      }
+    }
+  },
+
+  // Permissions. The last matching rule wins, so broad rules come first and exceptions after.
+  // Nothing is left on "ask": in an unattended run an "ask" stalls the session.
+  "permissions": [
+    // Shell: allow by default, then deny what could reach outside or change the host.
+    { "action": "shell", "resource": "*", "effect": "allow" },
+
+    // GitHub CLI: deny everything, then allow the read-only subcommands.
+    { "action": "shell", "resource": "gh *", "effect": "deny" },
+    { "action": "shell", "resource": "gh issue list *", "effect": "allow" },
+    { "action": "shell", "resource": "gh issue view *", "effect": "allow" },
+    { "action": "shell", "resource": "gh pr list *", "effect": "allow" },
+    { "action": "shell", "resource": "gh pr view *", "effect": "allow" },
+    { "action": "shell", "resource": "gh pr diff *", "effect": "allow" },
+    { "action": "shell", "resource": "gh repo view *", "effect": "allow" },
+
+    // Git: no pushing, no changing remotes.
+    { "action": "shell", "resource": "git push *", "effect": "deny" },
+    { "action": "shell", "resource": "git remote *", "effect": "deny" },
+
+    // Nothing that installs onto the host. Installs happen inside the VM.
+    { "action": "shell", "resource": "brew *", "effect": "deny" },
+    { "action": "shell", "resource": "apt *", "effect": "deny" },
+    { "action": "shell", "resource": "apt-get *", "effect": "deny" },
+    { "action": "shell", "resource": "sudo *", "effect": "deny" },
+    { "action": "shell", "resource": "snap *", "effect": "deny" },
+    { "action": "shell", "resource": "juju *", "effect": "deny" },
+    { "action": "shell", "resource": "kubectl *", "effect": "deny" },
+    { "action": "shell", "resource": "pip install *", "effect": "deny" },
+    { "action": "shell", "resource": "pip3 install *", "effect": "deny" },
+    // ...except into the audit folder's own virtual environment.
+    { "action": "shell", "resource": ".venv/bin/pip install *", "effect": "allow" },
+
+    // Multipass: deny everything, then allow only instances named audit-*.
+    { "action": "shell", "resource": "multipass *", "effect": "deny" },
+    { "action": "shell", "resource": "multipass list*", "effect": "allow" },
+    { "action": "shell", "resource": "multipass exec audit-*", "effect": "allow" },
+    { "action": "shell", "resource": "multipass launch * --name audit-*", "effect": "allow" },
+    { "action": "shell", "resource": "multipass info audit-*", "effect": "allow" },
+    { "action": "shell", "resource": "multipass start audit-*", "effect": "allow" },
+    { "action": "shell", "resource": "multipass stop audit-*", "effect": "allow" },
+    { "action": "shell", "resource": "multipass restore audit-*", "effect": "allow" },
+    { "action": "shell", "resource": "multipass transfer *", "effect": "allow" },
+    { "action": "shell", "resource": "multipass delete audit-*", "effect": "allow" },
+    // The sandbox and its clean snapshot are the baseline. Only setup-sandbox.sh makes them.
+    { "action": "shell", "resource": "multipass delete audit-sandbox*", "effect": "deny" },
+    { "action": "shell", "resource": "multipass purge", "effect": "allow" },
+    { "action": "shell", "resource": "multipass shell *", "effect": "deny" },
+
+    // No deleting outside the audit folder, no changing file ownership or modes.
+    { "action": "shell", "resource": "rm -rf /*", "effect": "deny" },
+    { "action": "shell", "resource": "rm -rf ~*", "effect": "deny" },
+    { "action": "shell", "resource": "chmod *", "effect": "deny" },
+    { "action": "shell", "resource": "chown *", "effect": "deny" },
+
+    // Web: no search engines. Only the sites listed when the audit was created.
+    { "action": "webfetch", "resource": "*", "effect": "deny" },
+{{WEBFETCH_ALLOW}}
+
+    // Files: write only inside the audit folder.
+    { "action": "edit", "resource": "*", "effect": "deny" },
+    { "action": "edit", "resource": "{{AUDIT_DIR}}/*", "effect": "allow" },
+
+    // Reading outside the folder (the skills) is allowed.
+    { "action": "external_directory", "resource": "*", "effect": "allow" }
+  ]
+}

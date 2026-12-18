@@ -1,0 +1,415 @@
+{
+  "schema_version": 1,
+  "product": "Lantern",
+  "deck": {
+    "title": "Lantern docs: where readers stop",
+    "subtitle": "A made-up example for trying the scripts",
+    "author": "Example author",
+    "summary": [
+      "Lantern is an invented self-hosted bookmark service. Its docs serve three readers: the operator who installs it, the operator who keeps it running, and the person who saves bookmarks.",
+      "I followed three jobs through the pages. One finishes. The install guide stops at a missing database step, and no page covers restoring a backup. A sweep of all six pages found markup that renders wrongly on five of them."
+    ],
+    "build_note": "Everything in this file is invented."
+  },
+  "snapshot": {
+    "repository": "example/lantern",
+    "date": "2026-12-13",
+    "contacts": [],
+    "versions": [
+      {
+        "id": "v2",
+        "label": "Lantern 2",
+        "branch": "main",
+        "commit": "0000000",
+        "note": "Invented"
+      }
+    ],
+    "assumptions_confirmed": {
+      "tooling_current": true,
+      "site_final": true,
+      "by": "Example author",
+      "date": "2026-12-13"
+    }
+  },
+  "readers": [
+    {
+      "id": "op-install",
+      "name": "Operator, installing",
+      "kind": "human",
+      "source": "sketched",
+      "who": "A sysadmin setting Lantern up for a small team",
+      "arrives_with": "A Linux server and a PostgreSQL database",
+      "first": "Install it and open the web page",
+      "looks_up": "Configuration keys and ports",
+      "done_when": "The team can sign in",
+      "stopped_today": "The install guide never creates the database user.",
+      "set_aside": false
+    },
+    {
+      "id": "op-run",
+      "name": "Operator, running it",
+      "kind": "human",
+      "source": "sketched",
+      "who": "The same sysadmin, a month later",
+      "arrives_with": "A running Lantern",
+      "first": "Back it up before an upgrade",
+      "looks_up": "Which data lives where",
+      "done_when": "A backup restores on a fresh server",
+      "stopped_today": "No page covers backups.",
+      "set_aside": false
+    },
+    {
+      "id": "user",
+      "name": "Person saving bookmarks",
+      "kind": "human",
+      "source": "sketched",
+      "who": "A team member",
+      "arrives_with": "A browser",
+      "first": "Save a page",
+      "looks_up": "Keyboard shortcuts",
+      "done_when": "The bookmark shows up for the team",
+      "stopped_today": "",
+      "set_aside": false
+    }
+  ],
+  "paths": [
+    {
+      "id": "P1",
+      "reader": "op-install",
+      "question": "How do I install Lantern on my server?",
+      "ends": "Ends at a running service the team can sign in to.",
+      "stops": [
+        {
+          "name": "Install the package",
+          "page": "how-to/install.rst",
+          "state": "Works",
+          "reason": "The package installs and the service starts.",
+          "evidence": "ran",
+          "run": "R1"
+        },
+        {
+          "name": "Connect the database",
+          "page": "how-to/install.rst",
+          "state": "Interrupted",
+          "reason": "The page assumes a database user that no step creates.",
+          "evidence": "ran",
+          "run": "R1",
+          "finding": "F1"
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "reader": "op-run",
+      "question": "How do I back up Lantern before upgrading?",
+      "ends": "Ends with a backup that restores.",
+      "stops": [
+        {
+          "name": "Back up",
+          "page": "how-to/back-up.rst",
+          "state": "Interrupted",
+          "reason": "The backup command is in a block that never shows on the page.",
+          "evidence": "read",
+          "finding": "F5"
+        },
+        {
+          "name": "Restore on a fresh server",
+          "page": "",
+          "state": "Missing",
+          "reason": "Searched the set for restore, recover and fresh server: one section of three lines, no page.",
+          "evidence": "read"
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "reader": "user",
+      "question": "How do I save a page for my team?",
+      "ends": "Ends with a shared bookmark.",
+      "stops": [
+        {
+          "name": "Save a bookmark",
+          "page": "tutorial/first-bookmark.rst",
+          "state": "Works",
+          "reason": "The steps match the interface.",
+          "evidence": "read"
+        }
+      ]
+    }
+  ],
+  "jobs": [
+    {
+      "id": "J1",
+      "reader": "op-install",
+      "job": "Install Lantern on a server you already have",
+      "results": {
+        "v2": {
+          "state": "Interrupted",
+          "reason": "Stops at the database user.",
+          "evidence": "ran",
+          "run": "R1"
+        }
+      }
+    },
+    {
+      "id": "J2",
+      "reader": "op-run",
+      "job": "Back up and restore Lantern",
+      "results": {
+        "v2": {
+          "state": "Missing",
+          "reason": "Searched for restore, recover and fresh server: no page covers a restore on a new server.",
+          "evidence": "read"
+        }
+      }
+    },
+    {
+      "id": "J3",
+      "reader": "user",
+      "job": "Save a page for your team",
+      "results": {
+        "v2": {
+          "state": "Works",
+          "reason": "Predicted from reading the tutorial.",
+          "evidence": "read"
+        }
+      }
+    }
+  ],
+  "runs": [
+    {
+      "id": "R1",
+      "date": "2026-12-13",
+      "path": "Install guide",
+      "version": "v2",
+      "file": "runs/2026-12-13-install.md",
+      "by": "Example author"
+    }
+  ],
+  "pages_today": [
+    {
+      "section": "How-to",
+      "group": "Install",
+      "page": "Install Lantern",
+      "path": "how-to/install.rst",
+      "pending_change": "",
+      "describes": "v2",
+      "in_outline": "",
+      "issue": ""
+    },
+    {
+      "section": "Tutorial",
+      "group": "",
+      "page": "Save your first bookmark",
+      "path": "tutorial/first-bookmark.rst",
+      "pending_change": "",
+      "describes": "v2",
+      "in_outline": "",
+      "issue": ""
+    },
+    {
+      "section": "How-to",
+      "group": "Run",
+      "page": "Back up Lantern",
+      "path": "how-to/back-up.rst",
+      "pending_change": "",
+      "describes": "v2",
+      "in_outline": "",
+      "issue": ""
+    },
+    {
+      "section": "Reference",
+      "group": "",
+      "page": "Configuration",
+      "path": "reference/configuration.rst",
+      "pending_change": "",
+      "describes": "v2",
+      "in_outline": "",
+      "issue": ""
+    },
+    {
+      "section": "Reference",
+      "group": "",
+      "page": "Keyboard shortcuts",
+      "path": "reference/shortcuts.md",
+      "pending_change": "",
+      "describes": "v2",
+      "in_outline": "",
+      "issue": ""
+    }
+  ],
+  "guidance": [],
+  "questions": [
+    {
+      "id": "Q1",
+      "kind": "decision",
+      "question": "Should the backup guide cover the database only, or the uploaded files too?",
+      "unblocks": "The backup how-to",
+      "recommended": "Both: a restore needs both.",
+      "answer": "",
+      "owner": "",
+      "target": ""
+    },
+    {
+      "id": "Q2",
+      "kind": "fact",
+      "question": "Does Lantern 2 still need the database to be named lantern? The install guide says so and the configuration reference takes any URL.",
+      "unblocks": "The database note on the install guide (F2)",
+      "recommended": "",
+      "answer": "",
+      "owner": "",
+      "target": ""
+    },
+    {
+      "id": "Q3",
+      "kind": "fact",
+      "question": "Is the fix for the restart issue in Lantern 2? The issue the install guide links was closed when read on 2026-12-13.",
+      "unblocks": "The restart warning on the install guide (F3)",
+      "recommended": "",
+      "answer": "",
+      "owner": "",
+      "target": ""
+    },
+    {
+      "id": "Q4",
+      "kind": "decision",
+      "question": "What do the docs call the person who installs and runs Lantern?",
+      "unblocks": "Reader names on four pages (F6)",
+      "recommended": "Administrator, on every page.",
+      "answer": "",
+      "owner": "",
+      "target": ""
+    }
+  ],
+  "causes": [],
+  "rules": [],
+  "outline": [],
+  "frozen": [],
+  "findings": [
+    {
+      "id": "F1",
+      "page": "how-to/install.rst",
+      "lines": "23",
+      "branch": "main",
+      "quote": "Set DATABASE_URL to postgres://lantern@localhost/lantern.",
+      "evidence": "ran",
+      "consequence": "The service fails to start with \"role lantern does not exist\", and no page says how to create it.",
+      "change": "Add a step before this one that creates the lantern role and database.",
+      "required": true,
+      "waits_for": "",
+      "done_test": "Follow the page on a fresh server: the service starts.",
+      "triage1": "P1",
+      "triage2": "",
+      "issue": "",
+      "held_because": "",
+      "needs": "none",
+      "found_by": "reading, in run R1"
+    },
+    {
+      "id": "F2",
+      "page": "how-to/install.rst",
+      "lines": "9-10",
+      "branch": "main",
+      "quote": "The database must be named ``lantern``.",
+      "evidence": "read",
+      "consequence": "The page states a limit that the configuration reference doesn't: it takes any database URL. A reader with a database under another name can't tell whether to rename it.",
+      "change": "Confirm that version 2 still needs this name, then either give the reason on the page or remove the note.",
+      "required": true,
+      "needs": "fact",
+      "waits_for": "Q2",
+      "done_test": "The install guide and the configuration reference say the same thing about the database name.",
+      "found_by": "reading",
+      "triage1": "P2",
+      "triage2": "",
+      "issue": "",
+      "held_because": ""
+    },
+    {
+      "id": "F3",
+      "page": "how-to/install.rst",
+      "lines": "29-31",
+      "branch": "main",
+      "quote": "This is needed because of",
+      "evidence": "ran",
+      "consequence": "The page gives an issue as the reason for a manual restart. The tracker showed that issue as closed when it was read on 2026-12-13, so the reader may be doing a step that is no longer needed.",
+      "change": "Confirm whether the fix is in version 2, then remove the box or say which versions need the restart.",
+      "required": true,
+      "needs": "fact",
+      "waits_for": "Q3",
+      "done_test": "The box is gone, or it names the versions it applies to.",
+      "found_by": "link_report: tracker-link, state read on 2026-12-13",
+      "triage1": "P2",
+      "triage2": "",
+      "issue": "",
+      "held_because": ""
+    },
+    {
+      "id": "F4",
+      "page": "tutorial/first-bookmark.rst",
+      "lines": "6-7",
+      "branch": "main",
+      "quote": "Open Lantern and select `New bookmark`.",
+      "evidence": "read",
+      "consequence": "Three places on two pages put a name in single backticks. In the page's format that is not code: the names show in italics, and with no formatting in a Markdown copy.",
+      "change": "Mark the two interface labels as labels and the command on the install page as inline code.",
+      "required": true,
+      "needs": "none",
+      "waits_for": "",
+      "done_test": "markup_checks.py --only default-role finds nothing.",
+      "found_by": "markup_checks: default-role, 3 places in 2 files",
+      "triage1": "P2",
+      "triage2": "",
+      "issue": "",
+      "held_because": ""
+    },
+    {
+      "id": "F5",
+      "page": "how-to/back-up.rst",
+      "lines": "8",
+      "branch": "main",
+      "quote": ".. code-block::bash",
+      "evidence": "read",
+      "consequence": "The directive has no space after the colons, so it is read as a comment. The backup command is in the source and not on the page.",
+      "change": "Add the space.",
+      "required": true,
+      "needs": "none",
+      "waits_for": "",
+      "done_test": "markup_checks.py --only comment-directive finds nothing, and the command shows on the built page.",
+      "found_by": "markup_checks: comment-directive, 1 place",
+      "triage1": "P1",
+      "triage2": "",
+      "issue": "",
+      "held_because": ""
+    },
+    {
+      "id": "F6",
+      "page": "how-to/install.rst",
+      "lines": "4",
+      "branch": "main",
+      "quote": "This guide is intended for system admins.",
+      "evidence": "read",
+      "consequence": "Four pages name their reader four ways: administrators, system admins, operators and end users. A reader can't tell whether the first three are the same person.",
+      "change": "Use one name for the person who installs and runs Lantern, and one for the person who saves bookmarks, on all four pages.",
+      "required": false,
+      "needs": "decision",
+      "waits_for": "Q4",
+      "done_test": "The reader-names list from markup_checks.py shows two names.",
+      "found_by": "markup_checks: reader-names, 4 sentences",
+      "triage1": "P3",
+      "triage2": "",
+      "issue": "",
+      "held_because": ""
+    }
+  ],
+  "build_order": [],
+  "lanes": {
+    "parallel": [],
+    "parked": []
+  },
+  "decisions": [],
+  "approvals": [],
+  "limits": [
+    "Everything in this file is invented, to show the format.",
+    "The markup and link sweeps ran on main only. Where the links land was not observed: every address in the example is made up."
+  ]
+}

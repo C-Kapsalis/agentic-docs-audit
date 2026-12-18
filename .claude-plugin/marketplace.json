@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "agentic-docs-audit",
+  "description": "Agentic docs audit: a documentation audit method and the kit that runs it unattended.",
+  "owner": {
+    "name": "Christoforos Kapsalis",
+    "url": "https://c-kapsalis.github.io/"
+  },
+  "plugins": [
+    {
+      "name": "agentic-docs-audit",
+      "description": "Audits a docs set by reader and job, quotes every page it cites, and leaves each decision to a person.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}

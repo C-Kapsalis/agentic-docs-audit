@@ -1,0 +1,10 @@
+# Hosts the agent may fetch pages from, one per line. github.com and
+# raw.githubusercontent.com are always added.
+canonical.com
+documentation.ubuntu.com
+charmhub.io
+ubuntu.com
+microk8s.io
+spark.apache.org
+kyuubi.apache.org
+kyuubi.readthedocs.io

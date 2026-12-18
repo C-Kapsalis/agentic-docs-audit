@@ -1,0 +1,13 @@
+# What an audit finds stays on your machine.
+audits/*
+!audits/README.md
+
+# Python
+.venv/
+__pycache__/
+
+# macOS
+.DS_Store
+
+# Leftovers to delete by hand
+_to_delete/

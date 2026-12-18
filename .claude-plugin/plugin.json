@@ -1,0 +1,20 @@
+{
+  "name": "agentic-docs-audit",
+  "version": "0.1.0",
+  "description": "Audit a documentation set by reader and job, with evidence a person can check. One skill runs the audit with you, from reader paths to an agreed outline, issues and a build order. A kit runs the same method unattended, in short agent sessions that only read and that work inside a throwaway VM.",
+  "author": {
+    "name": "Christoforos Kapsalis",
+    "url": "https://c-kapsalis.github.io/"
+  },
+  "homepage": "https://github.com/C-Kapsalis/agentic-docs-audit",
+  "repository": "https://github.com/C-Kapsalis/agentic-docs-audit",
+  "license": "Apache-2.0",
+  "keywords": [
+    "documentation",
+    "docs-audit",
+    "technical-writing",
+    "diataxis",
+    "sphinx",
+    "agent-readiness"
+  ]
+}
