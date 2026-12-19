@@ -88,7 +88,11 @@
 
     // Files: write only inside the audit folder.
     { "action": "edit", "resource": "*", "effect": "deny" },
-    { "action": "edit", "resource": "{{AUDIT_DIR}}/*", "effect": "allow" },
+    // OpenCode matches these against the path relative to the audit folder, so an
+    // absolute path here never matches.
+    { "action": "edit", "resource": "**", "effect": "allow" },
+    { "action": "edit", "resource": "../**", "effect": "deny" },
+    { "action": "edit", "resource": "/**", "effect": "deny" },
 
     // Reading outside the folder (the skills) is allowed.
     { "action": "external_directory", "resource": "*", "effect": "allow" }

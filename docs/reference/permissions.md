@@ -35,7 +35,7 @@ The file is written for OpenCode's V2 configuration keys (`permissions`, `provid
 | Rule | Effect |
 |---|---|
 | `edit` on `*` | Denied |
-| `edit` on `<audit folder>/*` | Allowed: the agent writes only in its own audit folder |
+| `edit` on `**`, with `../**` and `/**` denied | Allowed inside the audit folder only: paths are matched relative to it |
 | `external_directory` on `*` | Allowed: the agent reads the skill outside its folder |
 
 ## Other settings in the file

@@ -40,7 +40,7 @@ MIN_CONTEXT = 131072                # fallback models must offer at least this w
 MAX_FALLBACKS = 6
 
 # Check with `opencode run --help` before a long run. {model} and {message} are filled in.
-OPENCODE_RUN = ["opencode", "run", "--model", "openrouter/{model}", "{message}"]
+OPENCODE_RUN = ["opencode", "run", "--model", "{model}", "{message}"]
 
 MESSAGE = (
     "Read ./RUN-PROMPT.md in full and follow its section 2 for exactly one session: "
@@ -90,16 +90,28 @@ def check_prompt():
                  + "Fill them in, delete the FILL IN comments, then start again.")
 
 
+def is_free(model):
+    """True for an OpenRouter ID ending in :free, or an OpenCode model ending in -free."""
+    return model.endswith(":free") or (model.startswith("opencode/") and model.endswith("-free"))
+
+
+def opencode_id(model):
+    """The name OpenCode expects: its own models as they are, the rest through OpenRouter."""
+    return model if model.startswith("opencode/") else "openrouter/" + model
+
+
 def free_models():
     """Primary first, then free models that support tools, largest context first.
 
-    models.txt, if present, wins: one OpenRouter model ID per line, in order. Edit it to
-    choose your own fallbacks. Only IDs ending in :free are accepted, so nothing is billed.
+    models.txt, if present, wins: one model ID per line, in order. Edit it to choose your
+    own fallbacks. A line is an OpenRouter ID ending in :free, or one of OpenCode's own
+    free models, written as opencode/<name>-free. Nothing else is accepted, so nothing
+    is billed.
     """
     if MODELS_FILE.exists():
         ids = [l.strip() for l in MODELS_FILE.read_text().splitlines()
                if l.strip() and not l.startswith("#")]
-        bad = [m for m in ids if not m.endswith(":free")]
+        bad = [m for m in ids if not is_free(m)]
         if bad:
             sys.exit(f"models.txt lists non-free models, which would be billed: {bad}")
         return ids
@@ -144,7 +156,7 @@ def seconds_to_utc_midnight():
 
 
 def run_session(model, n):
-    cmd = [part.format(model=model, message=MESSAGE) for part in OPENCODE_RUN]
+    cmd = [part.format(model=opencode_id(model), message=MESSAGE) for part in OPENCODE_RUN]
     out_path = LOGS / f"session-{n:04d}.log"
     log(f"session {n} starts on {model}")
     start = time.time()
