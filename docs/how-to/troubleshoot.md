@@ -17,6 +17,7 @@ Most problems show up in `logs/supervisor.log`. Start there, then open the sessi
 : OpenCode isn't on the `PATH` of the terminal running the supervisor. Open a new terminal, or add OpenCode's install folder to `PATH`, and check with `opencode --version`.
 
 (troubleshoot-no-route)=
+
 ## Multipass can't reach the VM
 
 **`multipass exec` fails with `No route to host` on macOS.**

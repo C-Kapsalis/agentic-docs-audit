@@ -12,7 +12,7 @@ Report a problem
 Open an issue with what you ran, what you expected and what happened. For a problem
 during a run, include the last lines of ``logs/supervisor.log`` and of the session log
 it points to. Leave out anything from the audit folder you wouldn't want public:
-cloned repositories, findings and drafts may describe someone else's product.
+cloned repositories, findings and drafts may describe a product that isn't yours.
 
 Add an example
 --------------
